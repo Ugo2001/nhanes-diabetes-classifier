@@ -1,0 +1,69 @@
+# Python virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Python cache and compiled files
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyd
+
+# Testing and coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# IDE and editor settings
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs and temporary files
+*.log
+*.tmp
+*.temp
+
+# Streamlit
+.streamlit/secrets.toml
+
+# Local database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Model and experiment artefacts
+*.joblib
+*.pkl
+*.pickle
+
+# NHANES source and derived participant-level data
+data/raw/
+data/processed/
+
+# Generated model outputs
+data/model_outputs/
+
+# Local agent configuration and virtualenv links
+.agents/
+
+# Python build artefacts
+build/
+dist/
+*.egg-info/
