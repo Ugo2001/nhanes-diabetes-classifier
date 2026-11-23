@@ -67,3 +67,8 @@ data/model_outputs/
 build/
 dist/
 *.egg-info/
+
+# Local pre-correction report backups
+reports/*_pre_cycle_correction.docx 
+# Local pre-correction report backups 
+reports/*_pre_cycle_correction.docx
