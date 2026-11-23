@@ -1,0 +1,11 @@
+"Model_ID","Outcome","Role","Predictor","F_statistic","Numerator_df","Denominator_df","p_value","Sample_Size"
+"Disagreement_Sensitivity","Disagreement","Sensitivity","Sex",16.5314599603527,1,12,0.00156509249575493,2292
+"Disagreement_Sensitivity","Disagreement","Sensitivity","Age_Group",2.60214338392605,2,12,0.115150927042919,2292
+"FPG_Higher_Sensitivity","FPG_Higher","Sensitivity","Sex",30.0503897108782,1,12,0.000140291816565634,2292
+"FPG_Higher_Sensitivity","FPG_Higher","Sensitivity","Age_Group",3.72398911839044,2,12,0.0551874995334805,2292
+"Disagreement_CompleteCase_NoBMI_Sensitivity","Disagreement","Sensitivity","Sex",16.7101491099495,1,12,0.00150484558047461,2255
+"Disagreement_CompleteCase_NoBMI_Sensitivity","Disagreement","Sensitivity","Age_Group",2.70305604125651,2,12,0.107368484200211,2255
+"FPG_Higher_CompleteCase_NoBMI_Sensitivity","FPG_Higher","Sensitivity","Sex",29.9621356740053,1,12,0.000142120518097007,2255
+"FPG_Higher_CompleteCase_NoBMI_Sensitivity","FPG_Higher","Sensitivity","Age_Group",3.77721992005065,2,12,0.0534090925023603,2255
+"A1C_Higher_Sensitivity","A1C_Higher","Sensitivity","Sex",6.0453204920811,1,12,0.0301087471324376,2255
+"A1C_Higher_Sensitivity","A1C_Higher","Sensitivity","Age_Group",18.1121469141845,2,12,0.000237406286915072,2255

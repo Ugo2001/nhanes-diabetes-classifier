@@ -1,0 +1,7 @@
+Dataset,Total_Rows,Missing_SEQN,Duplicate_SEQN,Unique_SEQN,Integrity_Status
+BMX_J.xpt,8704,0,0,8704,PASS
+DEMO_J.xpt,9254,0,0,9254,PASS
+DIQ_J.xpt,8897,0,0,8897,PASS
+FASTQX_J.xpt,8366,0,0,8366,PASS
+GHB_J.xpt,6401,0,0,6401,PASS
+GLU_J.xpt,3036,0,0,3036,PASS

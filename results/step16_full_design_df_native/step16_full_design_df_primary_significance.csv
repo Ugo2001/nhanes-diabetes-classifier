@@ -1,0 +1,9 @@
+"Model_ID","Outcome","Role","Predictor","F_statistic","Numerator_df","Denominator_df","p_value","Sample_Size","p_adjusted_Holm","Significant_After_Holm"
+"Disagreement_Primary","Disagreement","Primary","Sex",17.680895886817,1,15,0.000765345270639596,2255,0.00459207162383757,TRUE
+"Disagreement_Primary","Disagreement","Primary","Age_Group",2.79277661262284,2,15,0.0931033635572698,2255,0.169182250186113,FALSE
+"Disagreement_Primary","Disagreement","Primary","BMI_Category",4.46793759330076,3,15,0.0196959789010214,2255,0.0984798945051069,FALSE
+"FPG_Higher_Primary","FPG_Higher","Primary","Sex",33.8248737177389,1,15,3.40015353596349e-05,2255,0.000272012282877079,TRUE
+"FPG_Higher_Primary","FPG_Higher","Primary","Age_Group",4.06361580071538,2,15,0.0388827588073378,2255,0.116648276422013,FALSE
+"FPG_Higher_Primary","FPG_Higher","Primary","BMI_Category",2.67667763086051,3,15,0.0845911250930564,2255,0.169182250186113,FALSE
+"A1C_Higher_Primary","A1C_Higher","Primary","Sex",6.18182545714973,1,15,0.0251756931563345,2292,0.100702772625338,FALSE
+"A1C_Higher_Primary","A1C_Higher","Primary","Age_Group",17.8144739162627,2,15,0.00010906682679797,2292,0.000763467787585792,TRUE

@@ -1,0 +1,9 @@
+"Model_ID","Outcome","Role","Sample_Size","Survey_DF","Residual_DF","Number_of_Coefficients","All_Estimates_Finite","All_SEs_Finite"
+"Disagreement_Primary","Disagreement","Primary",2255,15,9,7,TRUE,TRUE
+"FPG_Higher_Primary","FPG_Higher","Primary",2255,15,9,7,TRUE,TRUE
+"A1C_Higher_Primary","A1C_Higher","Primary",2292,15,12,4,TRUE,TRUE
+"Disagreement_Sensitivity","Disagreement","Sensitivity",2292,15,12,4,TRUE,TRUE
+"FPG_Higher_Sensitivity","FPG_Higher","Sensitivity",2292,15,12,4,TRUE,TRUE
+"Disagreement_CompleteCase_NoBMI_Sensitivity","Disagreement","Sensitivity",2255,15,12,4,TRUE,TRUE
+"FPG_Higher_CompleteCase_NoBMI_Sensitivity","FPG_Higher","Sensitivity",2255,15,12,4,TRUE,TRUE
+"A1C_Higher_Sensitivity","A1C_Higher","Sensitivity",2255,15,12,4,TRUE,TRUE

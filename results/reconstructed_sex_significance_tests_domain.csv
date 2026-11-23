@@ -1,0 +1,4 @@
+"Subgroup","Outcome","F_statistic","Numerator_df","Denominator_df","P_value"
+"Sex","Disagreement",17.6261604585605,1,15,0.00077548026781529
+"Sex","FPG_Higher",32.7754607695437,1,15,4.01855276601918e-05
+"Sex","A1C_Higher",6.49724789069492,1,15,0.0222433426200819
