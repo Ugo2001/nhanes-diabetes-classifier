@@ -1,9 +1,28 @@
 
+import json
+import math
 from pathlib import Path
 
 import joblib
 import pandas as pd
 import streamlit as st
+
+
+# --------------------------------------------------
+# PATHS
+# --------------------------------------------------
+
+PROJECT_ROOT = Path(__file__).resolve().parent
+
+MODEL_DIR = (
+    PROJECT_ROOT
+    / "data"
+    / "model_outputs"
+    / "step27_final_logistic_regression"
+)
+
+MODEL_PATH = MODEL_DIR / "final_logistic_regression_pipeline.joblib"
+METADATA_PATH = MODEL_DIR / "final_model_metadata.json"
 
 
 # --------------------------------------------------
@@ -37,53 +56,105 @@ st.markdown(
 
 
 # --------------------------------------------------
-# LOAD SAVED MODEL
+# LOAD MODEL AND METADATA
 # --------------------------------------------------
 
-MODEL_PATH = (
-    Path(__file__).resolve().parent
-    / "data"
-    / "model_outputs"
-    / "step27_final_logistic_regression"
-    / "final_logistic_regression_pipeline.joblib"
-)
-
 @st.cache_resource
-def load_model():
-    return joblib.load(MODEL_PATH)
+def load_model_and_metadata(model_path, metadata_path):
+
+    model = joblib.load(model_path)
+
+    with open(metadata_path, "r", encoding="utf-8") as metadata_file:
+        metadata = json.load(metadata_file)
+
+    return model, metadata
 
 
 try:
-    model = load_model()
+    model, metadata = load_model_and_metadata(
+        str(MODEL_PATH),
+        str(METADATA_PATH)
+    )
+
 except Exception as error:
-    st.error(f"Unable to load the saved model: {error}")
+    st.error(
+        "Unable to load the saved model and its metadata. "
+        f"Details: {error}"
+    )
     st.stop()
 
 
 # --------------------------------------------------
-# MODEL CONFIGURATION
+# MODEL CONFIGURATION FROM METADATA
 # --------------------------------------------------
 
-EXPECTED_CLASSES = [
-    "Diabetes",
-    "Normal",
-    "Prediabetes"
-]
+try:
+    EXPECTED_CLASSES = metadata["class_order"]
 
-DECISION_MULTIPLIERS = {
-    "Diabetes": 3.00,
-    "Normal": 1.00,
-    "Prediabetes": 1.75
-}
+    DECISION_MULTIPLIERS = (
+        metadata["decision_rule"]["multipliers"]
+    )
 
-ACTUAL_CLASSES = list(
-    model.named_steps["classifier"].classes_
-)
+    if not isinstance(EXPECTED_CLASSES, list) or not EXPECTED_CLASSES:
+        raise ValueError(
+            "Metadata class_order must be a non-empty list."
+        )
 
-if ACTUAL_CLASSES != EXPECTED_CLASSES:
+    if len(EXPECTED_CLASSES) != len(set(EXPECTED_CLASSES)):
+        raise ValueError(
+            "Metadata class_order contains duplicate classes."
+        )
+
+    if not isinstance(DECISION_MULTIPLIERS, dict):
+        raise ValueError(
+            "Metadata decision multipliers must be a dictionary."
+        )
+
+    if set(DECISION_MULTIPLIERS) != set(EXPECTED_CLASSES):
+        raise ValueError(
+            "The metadata must contain exactly one decision "
+            "multiplier for every model class."
+        )
+
+    validated_multipliers = {}
+
+    for class_name in EXPECTED_CLASSES:
+
+        multiplier = DECISION_MULTIPLIERS[class_name]
+
+        if isinstance(multiplier, bool):
+            raise ValueError(
+                f"Invalid decision multiplier for {class_name}."
+            )
+
+        multiplier = float(multiplier)
+
+        if not math.isfinite(multiplier) or multiplier <= 0:
+            raise ValueError(
+                f"Decision multiplier for {class_name} "
+                "must be a finite positive number."
+            )
+
+        validated_multipliers[class_name] = multiplier
+
+    DECISION_MULTIPLIERS = validated_multipliers
+
+    ACTUAL_CLASSES = list(
+        model.named_steps["classifier"].classes_
+    )
+
+    if ACTUAL_CLASSES != EXPECTED_CLASSES:
+        raise ValueError(
+            "The loaded model class order does not match "
+            "the class order recorded in its metadata. "
+            f"Model: {ACTUAL_CLASSES}; "
+            f"Metadata: {EXPECTED_CLASSES}"
+        )
+
+except Exception as error:
     st.error(
-        "The loaded model class order does not match "
-        "the expected configuration."
+        "The model configuration is invalid or inconsistent. "
+        f"Details: {error}"
     )
     st.stop()
 
@@ -289,10 +360,14 @@ if submitted:
             use_container_width=True
         )
 
+    multiplier_caption = ", ".join(
+        f"{class_name} = {DECISION_MULTIPLIERS[class_name]:.2f}"
+        for class_name in ACTUAL_CLASSES
+    )
+
     st.caption(
         "The adjusted classification uses the research decision "
-        "multipliers: Diabetes = 3.00, Normal = 1.00, "
-        "Prediabetes = 1.75."
+        f"multipliers: {multiplier_caption}."
     )
 
     st.info(

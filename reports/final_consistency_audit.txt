@@ -1,0 +1,765 @@
+PARAGRAPH 0 [Normal]
+NHANES Diabetes Classification Agreement
+
+PARAGRAPH 1 [Normal]
+Reconstructed Statistical Analysis and Reproducibility Report
+
+PARAGRAPH 2 [Normal]
+NHANES 2017–2018 cycle files (J suffix) | Analysis documentation
+
+PARAGRAPH 3 [Heading 1]
+Executive summary
+
+PARAGRAPH 4 [Normal]
+This report documents the reconstructed statistical analysis comparing diabetes-category classification based on glycated haemoglobin (HbA1c) and fasting plasma glucose (FPG) in the adult fasting-laboratory sample. The analysis uses the NHANES J-cycle source files identified in the project and accounts for the complex survey design using fasting subsample weights, strata, and primary sampling units.
+
+PARAGRAPH 5 [Normal]
+The final analytical sample contains 2,292 adults with positive fasting subsample weights and both laboratory measurements. The survey-weighted proportion classified in the same category by both tests was 58.33% (SE 1.94%; 95% CI 54.53%–62.13%). The weighted proportion with a higher category under FPG than under HbA1c was 35.34%; the reverse direction was 6.33%.
+
+PARAGRAPH 6 [Normal]
+After Holm adjustment across the nine subgroup tests, sex was associated with overall classification disagreement and with FPG_Higher, while age group was associated with A1C_Higher. No BMI-category association remained statistically significant after adjustment. These are association findings, not evidence of causation or a clinical adjudication of which test is correct.
+
+PARAGRAPH 7 [Heading 1]
+1. Research objective and scope
+
+PARAGRAPH 8 [Normal]
+The objective was to quantify agreement and directional disagreement between HbA1c-based and FPG-based glycaemic categories, then examine whether disagreement patterns varied by sex, age group, and BMI category. The project requirement was to complete and audit the statistical analysis before beginning predictive model development. This report therefore covers the statistical phase only.
+
+PARAGRAPH 9 [Normal]
+The comparison is a categorical comparison using specified diagnostic-range cut points. It does not establish that either laboratory test is a gold standard, and it does not diagnose individual participants.
+
+PARAGRAPH 10 [Heading 1]
+2. Data sources and variables
+
+PARAGRAPH 11 [Normal]
+The reconstruction used six NHANES XPT files:
+
+PARAGRAPH 12 [List Bullet]
+GLU_J: fasting plasma glucose (LBXGLU) and fasting subsample weight (WTSAF2YR);
+
+PARAGRAPH 13 [List Bullet]
+GHB_J: glycated haemoglobin (LBXGH);
+
+PARAGRAPH 14 [List Bullet]
+DEMO_J: age (RIDAGEYR), sex (RIAGENDR), strata (SDMVSTRA), and PSU (SDMVPSU);
+
+PARAGRAPH 15 [List Bullet]
+BMX_J: body mass index (BMXBMI);
+
+PARAGRAPH 16 [List Bullet]
+FASTQX_J: fasting duration (PHAFSTHR and PHAFSTMN);
+
+PARAGRAPH 17 [List Bullet]
+DIQ_J: self-reported diabetes questionnaire response (DIQ010).
+
+PARAGRAPH 18 [Normal]
+GLU_J was used as the starting cohort because it contains the fasting glucose measurement and fasting subsample weight. Records were joined by SEQN. The source audit found no missing or duplicate SEQN values in the six source files, and every GLU_J participant was represented in the other five source files.
+
+PARAGRAPH 19 [Heading 1]
+3. Cohort construction and sample flow
+
+PARAGRAPH 20 [Normal]
+The final analytical sample is 2,292 adults. BMI was missing for 37 participants in this sample; therefore, BMI-specific analyses and models requiring BMI used 2,255 complete cases. Fasting duration was available for all 2,292 final-sample participants.
+
+PARAGRAPH 21 [Heading 1]
+4. Laboratory classification rules
+
+PARAGRAPH 22 [Normal]
+The following category thresholds were applied:
+
+PARAGRAPH 23 [Normal]
+The categories were mutually exclusive and exhaustive for valid laboratory values. Disagreement was defined as non-identical HbA1c and FPG categories. FPG_Higher denotes that the FPG category was higher than the HbA1c category; A1C_Higher denotes the reverse.
+
+PARAGRAPH 24 [Heading 1]
+5. Descriptive classification results
+
+PARAGRAPH 25 [Heading 1]
+6. Survey design and weighted estimates
+
+PARAGRAPH 26 [Normal]
+Survey estimates were calculated in R using the survey package. The design specification used SDMVPSU as the primary sampling unit, SDMVSTRA as the stratum, and WTSAF2YR as the fasting subsample weight, with nest=TRUE. The lonely-PSU handling option was set to survey.lonely.psu='adjust'. The adult complete-laboratory analytic domain was used.
+
+PARAGRAPH 27 [Normal]
+The final sample had 15 survey degrees of freedom. Normalized weights were used for weighted proportion calculations where appropriate; the survey-design analyses used the raw WTSAF2YR weights.
+
+PARAGRAPH 28 [Normal]
+The weighted agreement estimate (58.33%) is lower than the unweighted agreement proportion (61.52%), reflecting the influence of the fasting subsample weights. Weighted directional disagreement is asymmetric: the FPG category is higher more often than the HbA1c category in the weighted estimates.
+
+PARAGRAPH 29 [Heading 1]
+7. Subgroup analyses
+
+PARAGRAPH 30 [Normal]
+Subgroup comparisons used second-order Rao–Scott adjusted chi-square tests, reported as F-statistics. The outcomes were Disagreement, FPG_Higher, and A1C_Higher. Subgroups were sex, age group (20–39, 40–59, and 60 years or older), and BMI category (underweight <18.5; normal weight 18.5–<25; overweight 25–<30; obesity ≥30 kg/m²). BMI tests excluded the 37 participants with missing BMI.
+
+PARAGRAPH 31 [Heading 1]
+8. Interpretation of subgroup findings
+
+PARAGRAPH 32 [Normal]
+After Holm correction across all nine subgroup tests, three associations remained statistically significant at the 0.05 level:
+
+PARAGRAPH 33 [List Bullet]
+Sex and overall classification disagreement (adjusted p=0.006204).
+
+PARAGRAPH 34 [List Bullet]
+Sex and FPG_Higher (adjusted p=0.000362).
+
+PARAGRAPH 35 [List Bullet]
+Age group and A1C_Higher (adjusted p=0.028427).
+
+PARAGRAPH 36 [Normal]
+The sex-stratified weighted estimates show higher disagreement and FPG_Higher proportions among males than females. For A1C_Higher, the weighted proportion was higher among females than males, but the sex association did not remain significant after Holm correction. For age, the weighted A1C_Higher estimate increased across the displayed age groups (2.997% for ages 20–39; 6.655% for ages 40–59; 10.063% for ages 60+), and the overall age-group test remained significant after Holm correction.
+
+PARAGRAPH 37 [Normal]
+No BMI-category test was statistically significant after correction. The underweight subgroup was small (n=30) and its estimates were imprecise; interpretation of that category should be particularly cautious.
+
+PARAGRAPH 38 [Heading 1]
+9. Data quality and reproducibility audits
+
+PARAGRAPH 39 [List Bullet]
+All six source XPT files had unique, non-missing SEQN identifiers in the source-level audit.
+
+PARAGRAPH 40 [List Bullet]
+The merged GLU_J cohort contained 3,036 unique participants; all GLU_J participants were present in the other source datasets.
+
+PARAGRAPH 41 [List Bullet]
+The final analytical dataset contained 2,292 participants with positive fasting weights and both laboratory results.
+
+PARAGRAPH 42 [List Bullet]
+All 2,292 final-sample participants had fasting duration information; observed duration ranged from 8.35 to 23.77 hours (mean 12.30; SD 1.97).
+
+PARAGRAPH 43 [List Bullet]
+The final-sample WTSAF2YR weights were all positive. The normalized weights summed to 1.0.
+
+PARAGRAPH 44 [List Bullet]
+The reconstructed classification audit matched all ten historical classification count benchmarks.
+
+PARAGRAPH 45 [List Bullet]
+Python scripts passed syntax compilation; the six R scripts parsed and executed successfully in the reconstructed workflow.
+
+PARAGRAPH 46 [List Bullet]
+The six raw source files were re-hashed and all matched the SHA-256 values stored in audits/raw_data_sha256.txt.
+
+PARAGRAPH 47 [Heading 1]
+10. Limitations and qualifications
+
+PARAGRAPH 48 [List Bullet]
+This is a cross-sectional comparison of two laboratory classification approaches; it does not establish causality.
+
+PARAGRAPH 49 [List Bullet]
+The analysis does not identify which test is clinically correct for any participant. Discordance can reflect differences in physiology, measurement, timing, or other factors not evaluated here.
+
+PARAGRAPH 50 [List Bullet]
+The fasting subsample weight and complex survey design are essential to population inference; unweighted sample proportions should not be interpreted as nationally representative estimates.
+
+PARAGRAPH 51 [List Bullet]
+BMI-specific analyses excluded 37 participants with missing BMI, reducing the analytic sample to 2,255.
+
+PARAGRAPH 52 [List Bullet]
+The underweight BMI group contained only 30 participants, resulting in unstable and imprecise subgroup estimates.
+
+PARAGRAPH 53 [List Bullet]
+DIQ010 responses were retained as source questionnaire categories. Code 9 was observed in two final-sample participants and must not be recoded as a confirmed negative response. Questionnaire response codes should be interpreted using the official codebook.
+
+PARAGRAPH 54 [List Bullet]
+The original historical scripts and complete historical output artifacts were not available for direct comparison in this reconstruction. The historical classification counts were used as benchmarks, not as proof that every historical analysis step was identical.
+
+PARAGRAPH 55 [List Bullet]
+The reconstructed age-group A1C_Higher raw p-value was 0.004060968, whereas an earlier historical note recorded approximately 0.0035. The difference remains unresolved because the original historical analysis artifacts were unavailable. The reconstructed Holm-adjusted result (0.028427) is significant.
+
+PARAGRAPH 56 [Heading 1]
+11. Conclusion
+
+PARAGRAPH 57 [Normal]
+In the reconstructed adult fasting-laboratory sample, HbA1c and FPG classifications agreed for 58.33% of the weighted population estimate. Directional disagreement was more commonly toward a higher FPG category (35.34%) than toward a higher HbA1c category (6.33%). After multiple-testing correction, sex was associated with overall disagreement and FPG_Higher, while age group was associated with A1C_Higher. No BMI-category association remained statistically significant.
+
+PARAGRAPH 58 [Normal]
+The statistical analysis and principal reproducibility checks documented here are complete for the reconstructed workflow. Predictive model development should be treated as a separate subsequent phase and should not be used to retroactively alter these descriptive and inferential results.
+
+PARAGRAPH 59 [Heading 1]
+12. Project file inventory
+
+PARAGRAPH 60 [Normal]
+The reconstructed project stores its main artifacts in the following locations:
+
+PARAGRAPH 61 [List Bullet]
+data/raw/ — six original NHANES XPT source files;
+
+PARAGRAPH 62 [List Bullet]
+data/processed/nhanes_reconstructed_adult_complete_lab.csv — final 2,292-participant analytical dataset;
+
+PARAGRAPH 63 [List Bullet]
+scripts/ — Python data-audit/export scripts and R survey-analysis scripts;
+
+PARAGRAPH 64 [List Bullet]
+results/ — survey agreement, subgroup estimates, significance tests, and Holm-adjusted test outputs;
+
+PARAGRAPH 65 [List Bullet]
+audits/raw_data_sha256.txt — SHA-256 manifest for the six source files;
+
+PARAGRAPH 66 [List Bullet]
+audits/seqn_integrity_audit.csv — participant identifier integrity audit;
+
+PARAGRAPH 67 [List Bullet]
+reports/ — intended location for this consolidated report.
+
+PARAGRAPH 68 [Normal]
+
+
+PARAGRAPH 69 [Normal]
+End of report
+
+PARAGRAPH 70 [Normal]
+
+
+PARAGRAPH 71 [Heading 1]
+13. Pairwise age comparisons
+
+PARAGRAPH 72 [Normal]
+Pairwise age-group comparisons were conducted for the A1C_Higher outcome following the age-group omnibus analysis. The three contrasts were evaluated using 15 degrees of freedom, with Holm adjustment across the three comparisons.
+
+PARAGRAPH 73 [Normal]
+
+
+PARAGRAPH 74 [Heading 1]
+14. Multivariable regression: primary residual-DF analysis
+
+PARAGRAPH 75 [Normal]
+The residual-degrees-of-freedom approach is treated as the primary inferential specification in this report. Coefficient-level confidence intervals and p-values use the model residual degrees of freedom recorded in the reconstructed model output. Omnibus predictor tests use the denominator degrees of freedom recorded in the corresponding primary significance output.
+
+PARAGRAPH 76 [Heading 2]
+14.1 Adjusted odds ratios
+
+PARAGRAPH 77 [Normal]
+The table reports adjusted odds ratios, confidence intervals, and nominal coefficient-level p-values. These coefficient-level p-values are not Holm-adjusted.
+
+PARAGRAPH 78 [Normal]
+
+
+PARAGRAPH 79 [Heading 2]
+14.2 Primary omnibus tests
+
+PARAGRAPH 80 [Normal]
+Holm adjustment was applied across the eight primary omnibus predictor tests. Statistical significance is interpreted using the adjusted p-values.
+
+PARAGRAPH 81 [Normal]
+
+
+PARAGRAPH 82 [Heading 2]
+14.3 Sensitivity omnibus tests
+
+PARAGRAPH 83 [Normal]
+Sensitivity analyses assess the stability of the findings under alternative cohort specifications. Their p-values are reported as supplied by the reconstructed sensitivity output and are not presented as Holm-adjusted.
+
+PARAGRAPH 84 [Normal]
+Note: The BMI complete-case cohort excludes participants with missing BMI category. This restriction also applies to the A1C_Higher sensitivity model, although BMI is not included as a predictor in that model.
+
+PARAGRAPH 85 [Normal]
+
+
+PARAGRAPH 86 [Heading 2]
+14.4 Primary model validation
+
+PARAGRAPH 87 [Normal]
+The validation outputs were checked for model sample size, survey degrees of freedom, inference degrees of freedom, coefficient counts, and finite estimates and standard errors.
+
+PARAGRAPH 88 [Normal]
+
+
+PARAGRAPH 89 [Heading 1]
+15. Supplementary full-design-DF comparison
+
+PARAGRAPH 90 [Normal]
+A supplementary inference specification uses 15 degrees of freedom, corresponding to the survey design degrees of freedom recorded in the validation output. This analysis is presented for comparison and does not replace the residual-DF primary analysis.
+
+PARAGRAPH 91 [Heading 2]
+15.1 Full-design-DF adjusted odds ratios
+
+PARAGRAPH 92 [Normal]
+
+
+PARAGRAPH 93 [Heading 2]
+15.2 Full-design-DF primary omnibus tests
+
+PARAGRAPH 94 [Normal]
+
+
+PARAGRAPH 95 [Heading 2]
+15.3 Full-design-DF sensitivity omnibus tests
+
+PARAGRAPH 96 [Normal]
+Note: The first four sensitivity rows use the full adult cohort (n=2,292). The final six use the BMI complete-case cohort (n=2,255), excluding participants with missing BMI category. This restriction also applies to the A1C_Higher sensitivity model, although BMI is not a predictor in that model.
+
+PARAGRAPH 97 [Normal]
+
+
+PARAGRAPH 98 [Heading 2]
+15.4 Primary omnibus comparison between DF approaches
+
+PARAGRAPH 99 [Normal]
+
+
+PARAGRAPH 100 [Heading 2]
+15.5 Sensitivity omnibus comparison between DF approaches
+
+PARAGRAPH 101 [Normal]
+Note: The first four sensitivity comparisons use the full adult cohort (n=2,292). The final six use the BMI complete-case cohort (n=2,255), excluding participants with missing BMI category. This restriction also applies to the A1C_Higher sensitivity model, although BMI is not a predictor in that model.
+
+PARAGRAPH 102 [Normal]
+
+
+PARAGRAPH 103 [Normal]
+These sensitivity omnibus p-values are presented without Holm adjustment. They should not be interpreted as multiplicity-adjusted findings.
+
+PARAGRAPH 104 [Heading 1]
+16. Integrated interpretation of Step 15 and Step 16
+
+PARAGRAPH 105 [Heading 2]
+16.1 Primary multiplicity-adjusted findings
+
+PARAGRAPH 106 [List Bullet]
+Sex was associated with classification disagreement after Holm adjustment in the primary residual-DF analysis.
+
+PARAGRAPH 107 [List Bullet]
+Sex was associated with the FPG_Higher outcome after Holm adjustment in the primary residual-DF analysis.
+
+PARAGRAPH 108 [List Bullet]
+Age group was associated with the A1C_Higher outcome after Holm adjustment in the primary residual-DF analysis.
+
+PARAGRAPH 109 [Normal]
+These are the three predictor-level associations that remained significant after Holm correction across the eight primary omnibus tests. The interpretation is based on the omnibus multiplicity-adjusted results, not on unadjusted coefficient p-values.
+
+PARAGRAPH 110 [Heading 2]
+16.2 Coefficient-level interpretation
+
+PARAGRAPH 111 [List Bullet]
+For classification disagreement, the adjusted odds ratio for males relative to females was approximately 1.63.
+
+PARAGRAPH 112 [List Bullet]
+For FPG_Higher, the adjusted odds ratio for males relative to females was approximately 1.90.
+
+PARAGRAPH 113 [List Bullet]
+For A1C_Higher, the adjusted odds ratio for males relative to females was approximately 0.62.
+
+PARAGRAPH 114 [List Bullet]
+For A1C_Higher, the adjusted odds ratios were approximately 2.28 for ages 40–59 and 3.58 for ages 60 and above, relative to the reference age group.
+
+PARAGRAPH 115 [Normal]
+These coefficient-level estimates describe adjusted associations. Their individual p-values are nominal and should not be confused with the Holm-adjusted omnibus conclusions.
+
+PARAGRAPH 116 [Heading 2]
+16.3 BMI findings
+
+PARAGRAPH 117 [Normal]
+The BMI-category omnibus test for classification disagreement had a raw p-value of approximately 0.035, but its Holm-adjusted p-value was approximately 0.143. It therefore did not meet the 0.05 threshold after correction across the primary omnibus tests. The BMI result should not be described as a multiplicity-adjusted significant finding.
+
+PARAGRAPH 118 [Heading 2]
+16.4 Sensitivity and denominator-DF considerations
+
+PARAGRAPH 119 [Normal]
+The sensitivity coefficient estimates showed directionally consistent adjusted associations across the reported alternative cohort specifications and both denominator-DF approaches. The adjusted odds ratios for males were above 1 in the Disagreement and FPG_Higher sensitivity models, and below 1 in the A1C_Higher sensitivity model. For A1C_Higher, the adjusted odds ratios for both the 40–59 and 60-and-above age groups were above 1 relative to the reference age group. These directional observations are based on the sensitivity coefficient estimates, not on the omnibus F-tests.
+
+PARAGRAPH 120 [Normal]
+The FPG_Higher age-group sensitivity omnibus results are close to the conventional 0.05 threshold and differ across the residual-DF and full-design-DF specifications. These results should therefore be treated cautiously and should not be presented as robust multiplicity-adjusted findings.
+
+PARAGRAPH 121 [Normal]
+The residual-DF approach remains the primary inferential specification in this report. The full-design-DF results are supplementary comparisons. Differences in denominator degrees of freedom can affect standard errors, confidence intervals, and p-values, particularly in models with limited residual degrees of freedom.
+
+PARAGRAPH 122 [Heading 2]
+16.5 Interpretation limitations
+
+PARAGRAPH 123 [List Bullet]
+The analyses are observational and cross-sectional; associations should not be interpreted as causal effects.
+
+PARAGRAPH 124 [List Bullet]
+The primary complete-case models involving BMI use 2,255 participants, compared with 2,292 participants in the primary A1C_Higher model.
+
+PARAGRAPH 125 [List Bullet]
+The small number of survey design degrees of freedom limits the precision of design-based inference.
+
+PARAGRAPH 126 [List Bullet]
+Coefficient-level p-values and sensitivity p-values should not be represented as Holm-adjusted unless an adjusted value is explicitly supplied.
+
+PARAGRAPH 127 [Heading 1]
+17. Supporting analysis files
+
+PARAGRAPH 128 [Normal]
+The following reconstructed outputs were used to prepare the additional statistical reporting sections:
+
+PARAGRAPH 129 [List Bullet]
+step15: results\reconstructed_step15_pairwise_age_comparisons.csv
+
+PARAGRAPH 130 [List Bullet]
+residual_or: results\reconstructed_step16_adjusted_odds_ratios.csv
+
+PARAGRAPH 131 [List Bullet]
+residual_primary: results\reconstructed_step16_primary_significance.csv
+
+PARAGRAPH 132 [List Bullet]
+residual_sensitivity: results\reconstructed_step16_sensitivity_significance.csv
+
+PARAGRAPH 133 [List Bullet]
+residual_validation: results\reconstructed_step16_model_validation.csv
+
+PARAGRAPH 134 [List Bullet]
+full_or: results\step16_full_design_df_native\step16_full_design_df_adjusted_odds_ratios.csv
+
+PARAGRAPH 135 [List Bullet]
+full_primary: results\step16_full_design_df_native\step16_full_design_df_primary_significance.csv
+
+PARAGRAPH 136 [List Bullet]
+full_sensitivity: results\step16_full_design_df_native\step16_full_design_df_sensitivity_significance.csv
+
+PARAGRAPH 137 [List Bullet]
+full_validation: results\step16_full_design_df_native\step16_full_design_df_model_validation.csv
+
+PARAGRAPH 138 [Normal]
+The original statistical analysis report was used as the source document. This script writes the revised report to a separate output file and does not overwrite the source report.
+
+
+TABLE 1 (10 rows x 2 columns)
+
+Cohort stage | Participants (n)
+
+Starting GLU_J fasting-laboratory cohort | 3,036
+
+Participants with positive fasting weights (all ages) | 2,711
+
+Available fasting glucose results (all ages) | 2,891
+
+Available HbA1c results (all ages) | 2,899
+
+Both laboratory results available (all ages) | 2,887
+
+Adults aged 20 years or older in GLU_J | 2,541
+
+Adults aged 20+ with both laboratory results | 2,432
+
+Excluded: adults with zero fasting weight | 140
+
+Final adult cohort with both laboratory results and positive fasting weight | 2,292
+
+
+TABLE 2 (4 rows x 3 columns)
+
+Category | HbA1c (LBXGH) | FPG (LBXGLU)
+
+Normal | <5.7% | <100 mg/dL
+
+Prediabetes | 5.7% to <6.5% | 100 to <126 mg/dL
+
+Diabetes | ≥6.5% | ≥126 mg/dL
+
+
+TABLE 3 (11 rows x 3 columns)
+
+Measure | Count | Unweighted proportion
+
+HbA1c: Normal | 1,237 | 53.97%
+
+HbA1c: Prediabetes | 706 | 30.80%
+
+HbA1c: Diabetes | 349 | 15.23%
+
+FPG: Normal | 792 | 34.55%
+
+FPG: Prediabetes | 1,122 | 48.95%
+
+FPG: Diabetes | 378 | 16.49%
+
+Agreement | 1,410 | 61.52%
+
+Disagreement | 882 | 38.48%
+
+FPG_Higher | 671 | 29.28%
+
+A1C_Higher | 211 | 9.21%
+
+
+TABLE 4 (4 rows x 4 columns)
+
+Outcome | Weighted estimate | SE | 95% confidence interval
+
+Agreement | 0.583306 | 0.019382 | 0.545318–0.621293
+
+FPG_Higher | 0.353438 | 0.019092 | 0.316019–0.390858
+
+A1C_Higher | 0.063256 | 0.008470 | 0.046655–0.079856
+
+
+TABLE 5 (10 rows x 4 columns)
+
+Subgroup | Outcome | Raw p-value | Holm-adjusted p-value
+
+Sex | Disagreement | 0.000775 | 0.006204
+
+Sex | FPG_Higher | 0.0000402 | 0.000362
+
+Sex | A1C_Higher | 0.022243 | 0.133460
+
+Age group | Disagreement | 0.106708 | 0.320125
+
+Age group | FPG_Higher | 0.073162 | 0.292647
+
+Age group | A1C_Higher | 0.004061 | 0.028427
+
+BMI category | Disagreement | 0.054788 | 0.273939
+
+BMI category | FPG_Higher | 0.123596 | 0.320125
+
+BMI category | A1C_Higher | 0.171983 | 0.320125
+
+
+TABLE 6 (4 rows x 8 columns)
+
+Age contrast | DF | OR | 95% CI lower | 95% CI upper | Raw p | Holm p | Holm significant
+
+20-39 vs 40-59 | 15 | 0.433 | 0.265 | 0.708 | 0.0024 | 0.0049 | True
+
+20-39 vs 60+ | 15 | 0.276 | 0.159 | 0.478 | 0.0002 | 0.0005 | True
+
+40-59 vs 60+ | 15 | 0.637 | 0.316 | 1.285 | 0.1910 | 0.1910 | False
+
+
+TABLE 7 (16 rows x 8 columns)
+
+Model | Predictor | n | DF | Adjusted OR | 95% CI lower | 95% CI upper | Nominal p-value
+
+Disagreement_Primary | SexMale | 2255 | 9 | 1.626 | 1.252 | 2.112 | 0.0023
+
+Disagreement_Primary | Age_Group40-59 | 2255 | 9 | 1.401 | 0.972 | 2.020 | 0.0663
+
+Disagreement_Primary | Age_Group60+ | 2255 | 9 | 1.048 | 0.661 | 1.662 | 0.8237
+
+Disagreement_Primary | BMI_CategoryUnderweight | 2255 | 9 | 0.895 | 0.144 | 5.576 | 0.8941
+
+Disagreement_Primary | BMI_CategoryOverweight | 2255 | 9 | 1.642 | 1.003 | 2.688 | 0.0488
+
+Disagreement_Primary | BMI_CategoryObesity | 2255 | 9 | 1.614 | 1.109 | 2.348 | 0.0180
+
+FPG_Higher_Primary | SexMale | 2255 | 9 | 1.901 | 1.481 | 2.441 | 0.0003
+
+FPG_Higher_Primary | Age_Group40-59 | 2255 | 9 | 1.218 | 0.798 | 1.858 | 0.3193
+
+FPG_Higher_Primary | Age_Group60+ | 2255 | 9 | 0.762 | 0.482 | 1.204 | 0.2115
+
+FPG_Higher_Primary | BMI_CategoryUnderweight | 2255 | 9 | 1.103 | 0.169 | 7.200 | 0.9086
+
+FPG_Higher_Primary | BMI_CategoryOverweight | 2255 | 9 | 1.633 | 0.991 | 2.691 | 0.0535
+
+FPG_Higher_Primary | BMI_CategoryObesity | 2255 | 9 | 1.517 | 1.006 | 2.287 | 0.0474
+
+A1C_Higher_Primary | SexMale | 2292 | 12 | 0.619 | 0.406 | 0.942 | 0.0286
+
+A1C_Higher_Primary | Age_Group40-59 | 2292 | 12 | 2.283 | 1.410 | 3.697 | 0.0029
+
+A1C_Higher_Primary | Age_Group60+ | 2292 | 12 | 3.579 | 2.062 | 6.212 | 0.0003
+
+
+TABLE 8 (9 rows x 9 columns)
+
+Outcome | Predictor | n | F | Numerator DF | Denominator DF | Raw p-value | Holm-adjusted p | Significant after Holm
+
+Disagreement | Sex | 2255 | 17.681 | 1 | 9 | 0.0023 | 0.0137 | True
+
+Disagreement | Age_Group | 2255 | 2.793 | 2 | 9 | 0.1139 | 0.2205 | False
+
+Disagreement | BMI_Category | 2255 | 4.468 | 3 | 9 | 0.0350 | 0.1431 | False
+
+FPG_Higher | Sex | 2255 | 33.825 | 1 | 9 | 0.0003 | 0.0020 | True
+
+FPG_Higher | Age_Group | 2255 | 4.064 | 2 | 9 | 0.0553 | 0.1658 | False
+
+FPG_Higher | BMI_Category | 2255 | 2.677 | 3 | 9 | 0.1103 | 0.2205 | False
+
+A1C_Higher | Sex | 2292 | 6.182 | 1 | 12 | 0.0286 | 0.1431 | False
+
+A1C_Higher | Age_Group | 2292 | 17.814 | 2 | 12 | 0.0003 | 0.0020 | True
+
+
+TABLE 9 (11 rows x 7 columns)
+
+Outcome (analysis population) | Predictor | n | F | Numerator DF | Denominator DF | Raw p-value
+
+Disagreement / Full adult cohort (n=2,292) | Sex | 2292 | 16.531 | 1 | 12 | 0.0016
+
+Disagreement / Full adult cohort (n=2,292) | Age_Group | 2292 | 2.602 | 2 | 12 | 0.1152
+
+FPG_Higher / Full adult cohort (n=2,292) | Sex | 2292 | 30.050 | 1 | 12 | 0.0001
+
+FPG_Higher / Full adult cohort (n=2,292) | Age_Group | 2292 | 3.724 | 2 | 12 | 0.0552
+
+Disagreement / BMI complete-case cohort (n=2,255) | Sex | 2255 | 16.710 | 1 | 12 | 0.0015
+
+Disagreement / BMI complete-case cohort (n=2,255) | Age_Group | 2255 | 2.703 | 2 | 12 | 0.1074
+
+FPG_Higher / BMI complete-case cohort (n=2,255) | Sex | 2255 | 29.962 | 1 | 12 | 0.0001
+
+FPG_Higher / BMI complete-case cohort (n=2,255) | Age_Group | 2255 | 3.777 | 2 | 12 | 0.0534
+
+A1C_Higher / BMI complete-case cohort (n=2,255) | Sex | 2255 | 6.045 | 1 | 12 | 0.0301
+
+A1C_Higher / BMI complete-case cohort (n=2,255) | Age_Group | 2255 | 18.112 | 2 | 12 | 0.0002
+
+
+TABLE 10 (17 rows x 8 columns)
+
+Approach | Model | n | Survey DF | Inference DF | Coefficients | Finite estimates | Finite SEs
+
+Residual DF | Disagreement_Primary | 2255 | 15 | 9 | 7 | True | True
+
+Residual DF | FPG_Higher_Primary | 2255 | 15 | 9 | 7 | True | True
+
+Residual DF | A1C_Higher_Primary | 2292 | 15 | 12 | 4 | True | True
+
+Residual DF | Disagreement_Sensitivity | 2292 | 15 | 12 | 4 | True | True
+
+Residual DF | FPG_Higher_Sensitivity | 2292 | 15 | 12 | 4 | True | True
+
+Residual DF | Disagreement_CompleteCase_NoBMI_Sensitivity | 2255 | 15 | 12 | 4 | True | True
+
+Residual DF | FPG_Higher_CompleteCase_NoBMI_Sensitivity | 2255 | 15 | 12 | 4 | True | True
+
+Residual DF | A1C_Higher_Sensitivity | 2255 | 15 | 12 | 4 | True | True
+
+Full design DF | Disagreement_Primary | 2255 | 15 | 15 | 7 | True | True
+
+Full design DF | FPG_Higher_Primary | 2255 | 15 | 15 | 7 | True | True
+
+Full design DF | A1C_Higher_Primary | 2292 | 15 | 15 | 4 | True | True
+
+Full design DF | Disagreement_Sensitivity | 2292 | 15 | 15 | 4 | True | True
+
+Full design DF | FPG_Higher_Sensitivity | 2292 | 15 | 15 | 4 | True | True
+
+Full design DF | Disagreement_CompleteCase_NoBMI_Sensitivity | 2255 | 15 | 15 | 4 | True | True
+
+Full design DF | FPG_Higher_CompleteCase_NoBMI_Sensitivity | 2255 | 15 | 15 | 4 | True | True
+
+Full design DF | A1C_Higher_Sensitivity | 2255 | 15 | 15 | 4 | True | True
+
+
+TABLE 11 (16 rows x 8 columns)
+
+Model | Predictor | n | DF | Adjusted OR | 95% CI lower | 95% CI upper | Nominal p-value
+
+Disagreement_Primary | SexMale | 2255 | 15 | 1.626 | 1.271 | 2.080 | 0.0008
+
+Disagreement_Primary | Age_Group40-59 | 2255 | 15 | 1.401 | 0.993 | 1.978 | 0.0542
+
+Disagreement_Primary | Age_Group60+ | 2255 | 15 | 1.048 | 0.679 | 1.618 | 0.8217
+
+Disagreement_Primary | BMI_CategoryUnderweight | 2255 | 15 | 0.895 | 0.160 | 5.017 | 0.8929
+
+Disagreement_Primary | BMI_CategoryOverweight | 2255 | 15 | 1.642 | 1.032 | 2.613 | 0.0379
+
+Disagreement_Primary | BMI_CategoryObesity | 2255 | 15 | 1.614 | 1.133 | 2.297 | 0.0113
+
+FPG_Higher_Primary | SexMale | 2255 | 15 | 1.901 | 1.502 | 2.406 | <0.0001
+
+FPG_Higher_Primary | Age_Group40-59 | 2255 | 15 | 1.218 | 0.818 | 1.813 | 0.3085
+
+FPG_Higher_Primary | Age_Group60+ | 2255 | 15 | 0.762 | 0.495 | 1.173 | 0.1986
+
+FPG_Higher_Primary | BMI_CategoryUnderweight | 2255 | 15 | 1.103 | 0.188 | 6.461 | 0.9076
+
+FPG_Higher_Primary | BMI_CategoryOverweight | 2255 | 15 | 1.633 | 1.020 | 2.614 | 0.0422
+
+FPG_Higher_Primary | BMI_CategoryObesity | 2255 | 15 | 1.517 | 1.030 | 2.233 | 0.0366
+
+A1C_Higher_Primary | SexMale | 2292 | 15 | 0.619 | 0.410 | 0.934 | 0.0252
+
+A1C_Higher_Primary | Age_Group40-59 | 2292 | 15 | 2.283 | 1.425 | 3.659 | 0.0020
+
+A1C_Higher_Primary | Age_Group60+ | 2292 | 15 | 3.579 | 2.087 | 6.138 | 0.0001
+
+
+TABLE 12 (9 rows x 9 columns)
+
+Outcome | Predictor | n | F | Numerator DF | Denominator DF | Raw p-value | Holm-adjusted p | Significant after Holm
+
+Disagreement | Sex | 2255 | 17.681 | 1 | 15 | 0.0008 | 0.0046 | True
+
+Disagreement | Age_Group | 2255 | 2.793 | 2 | 15 | 0.0931 | 0.1692 | False
+
+Disagreement | BMI_Category | 2255 | 4.468 | 3 | 15 | 0.0197 | 0.0985 | False
+
+FPG_Higher | Sex | 2255 | 33.825 | 1 | 15 | <0.0001 | 0.0003 | True
+
+FPG_Higher | Age_Group | 2255 | 4.064 | 2 | 15 | 0.0389 | 0.1166 | False
+
+FPG_Higher | BMI_Category | 2255 | 2.677 | 3 | 15 | 0.0846 | 0.1692 | False
+
+A1C_Higher | Sex | 2292 | 6.182 | 1 | 15 | 0.0252 | 0.1007 | False
+
+A1C_Higher | Age_Group | 2292 | 17.814 | 2 | 15 | 0.0001 | 0.0008 | True
+
+
+TABLE 13 (11 rows x 7 columns)
+
+Outcome | Predictor | n | F | Numerator DF | Denominator DF | Raw p-value
+
+Disagreement / Full adult cohort (n=2,292) | Sex | 2292 | 16.531 | 1 | 15 | 0.0010
+
+Disagreement / Full adult cohort (n=2,292) | Age_Group | 2292 | 2.602 | 2 | 15 | 0.1071
+
+FPG_Higher / Full adult cohort (n=2,292) | Sex | 2292 | 30.050 | 1 | 15 | <0.0001
+
+FPG_Higher / Full adult cohort (n=2,292) | Age_Group | 2292 | 3.724 | 2 | 15 | 0.0486
+
+Disagreement / BMI complete-case cohort (n=2,255) | Sex | 2255 | 16.710 | 1 | 15 | 0.0010
+
+Disagreement / BMI complete-case cohort (n=2,255) | Age_Group | 2255 | 2.703 | 2 | 15 | 0.0994
+
+FPG_Higher / BMI complete-case cohort (n=2,255) | Sex | 2255 | 29.962 | 1 | 15 | <0.0001
+
+FPG_Higher / BMI complete-case cohort (n=2,255) | Age_Group | 2255 | 3.777 | 2 | 15 | 0.0469
+
+A1C_Higher / BMI complete-case cohort (n=2,255) | Sex | 2255 | 6.045 | 1 | 15 | 0.0266
+
+A1C_Higher / BMI complete-case cohort (n=2,255) | Age_Group | 2255 | 18.112 | 2 | 15 | <0.0001
+
+
+TABLE 14 (9 rows x 8 columns)
+
+Outcome | Predictor | Residual DF | Full-design DF | Residual raw p | Full-design raw p | Residual Holm p | Full-design Holm p
+
+Disagreement | Sex | 9 | 15 | 0.0023 | 0.0008 | 0.0137 | 0.0046
+
+Disagreement | Age_Group | 9 | 15 | 0.1139 | 0.0931 | 0.2205 | 0.1692
+
+Disagreement | BMI_Category | 9 | 15 | 0.0350 | 0.0197 | 0.1431 | 0.0985
+
+FPG_Higher | Sex | 9 | 15 | 0.0003 | <0.0001 | 0.0020 | 0.0003
+
+FPG_Higher | Age_Group | 9 | 15 | 0.0553 | 0.0389 | 0.1658 | 0.1166
+
+FPG_Higher | BMI_Category | 9 | 15 | 0.1103 | 0.0846 | 0.2205 | 0.1692
+
+A1C_Higher | Sex | 12 | 15 | 0.0286 | 0.0252 | 0.1431 | 0.1007
+
+A1C_Higher | Age_Group | 12 | 15 | 0.0003 | 0.0001 | 0.0020 | 0.0008
+
+
+TABLE 15 (11 rows x 6 columns)
+
+Outcome | Predictor | Residual DF | Full-design DF | Residual raw p | Full-design raw p
+
+Disagreement / Full adult cohort (n=2,292) | Sex | 12 | 15 | 0.0016 | 0.0010
+
+Disagreement / Full adult cohort (n=2,292) | Age_Group | 12 | 15 | 0.1152 | 0.1071
+
+FPG_Higher / Full adult cohort (n=2,292) | Sex | 12 | 15 | 0.0001 | <0.0001
+
+FPG_Higher / Full adult cohort (n=2,292) | Age_Group | 12 | 15 | 0.0552 | 0.0486
+
+Disagreement / BMI complete-case cohort (n=2,255) | Sex | 12 | 15 | 0.0015 | 0.0010
+
+Disagreement / BMI complete-case cohort (n=2,255) | Age_Group | 12 | 15 | 0.1074 | 0.0994
+
+FPG_Higher / BMI complete-case cohort (n=2,255) | Sex | 12 | 15 | 0.0001 | <0.0001
+
+FPG_Higher / BMI complete-case cohort (n=2,255) | Age_Group | 12 | 15 | 0.0534 | 0.0469
+
+A1C_Higher / BMI complete-case cohort (n=2,255) | Sex | 12 | 15 | 0.0301 | 0.0266
+
+A1C_Higher / BMI complete-case cohort (n=2,255) | Age_Group | 12 | 15 | 0.0002 | <0.0001

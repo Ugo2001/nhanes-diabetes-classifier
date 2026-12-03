@@ -21,7 +21,7 @@ from sklearn.preprocessing import OneHotEncoder, StandardScaler
 # PROJECT CONFIGURATION
 # ============================================================
 
-PROJECT_ROOT = Path.cwd()
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
 COHORT_PATH = (
     PROJECT_ROOT
